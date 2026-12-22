@@ -1,0 +1,8 @@
+# 深海鲸鱼娘 —— DSH bundle patch
+#
+# 安装为 profile bundle 时，这一层把宿主半区挂进当前 profile。
+# 本地开发也可以直接把 lib/index.js 的绝对路径 insert 进 profile 的
+# cordis.patch.yml，HMR 会热挂载，不必改 package.json。
+- insert:
+    - id: dsh-whale-maid
+      name: dsh-whale-maid

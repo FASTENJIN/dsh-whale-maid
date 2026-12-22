@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>鲸鱼娘的小窝 · 预览</title>
+<style>
+:root { color-scheme:dark; --dsw-alias-bg-base:#1d2028; --dsw-alias-bg-layer-1:#272b35; --dsw-alias-bg-layer-2:#191c24; --dsw-alias-border-l1:#363b49; --dsw-alias-label-primary:#e0e3ed; --dsw-alias-label-secondary:#b8c0d2; --dsw-alias-brand-primary:#a5b6dd; --dsw-specific-sidebar-fill:#191c24; }
+* { box-sizing:border-box; } body { margin:0; background:var(--dsw-alias-bg-base); color:var(--dsw-alias-label-primary); font:14px/1.8 "Segoe UI","Microsoft YaHei",sans-serif; } button,textarea { font:inherit; } button { cursor:pointer; } .app { display:grid; grid-template-columns:238px 1fr; height:100dvh; }
+.aside { background:var(--dsw-specific-sidebar-fill); padding:28px 18px; display:flex; flex-direction:column; border-right:1px solid var(--dsw-alias-border-l1); }
+.brand { display:flex; gap:11px; align-items:center; padding:0 5px 28px; font-size:16px; font-weight:600; }
+.brand-mark { display:grid; place-items:center; width:38px; height:38px; background:#272b35; border-radius:15px; color:#a9bce4; }
+.new-chat { background:#272b35; border:1px solid #3b4353; color:#b6c7ea; border-radius:14px; padding:11px 15px; text-align:left; font-size:12px; }
+.side-label { font-size:10px; color:#a0acc1; margin:30px 12px 8px; } .chat-item { padding:10px 12px; margin-bottom:4px; font-size:12px; color:#b2bdd2; border-radius:12px; display:flex; gap:9px; align-items:center; }.chat-item.active { background:#333d53; color:#c3d1ed; } .chat-item i { font-style:normal; color:#9aafd6; }
+.aside-note { margin-top:auto; padding:16px 13px; font-size:11px; line-height:1.9; color:#a8b4ca; background:#292e39; border-radius:15px; } .aside-foot { display:flex; align-items:center; gap:9px; padding:23px 8px 0; font-size:12px; }.aside-foot img { width:32px; height:32px; border-radius:12px; }
+.main { min-width:0; display:flex; flex-direction:column; }.topbar { padding:19px 34px; height:76px; display:flex; align-items:center; gap:10px; border-bottom:1px solid var(--dsw-alias-border-l1); }.topbar b { font-weight:550; font-size:13px; }.topbar small { margin-left:auto; color:#9eabc4; font-size:10px; }.topbar em { background:#323c51; color:#acbfe5; font-size:10px; padding:2px 8px; border-radius:9px; font-style:normal; }
+.thread { overflow:auto; flex:1; padding:30px 46px 16px; }.thread-inner { max-width:730px; margin:auto; }.day-divider { text-align:center; font-size:10px; color:#9aa5b9; margin:0 0 29px; letter-spacing:.04em; }
+[data-chat-flow-kind] { margin:0 0 26px; }.speaker { font-size:10px; color:#a9b5ce; display:block; margin-bottom:8px; }.user-copy { text-align:right; }.user-copy p { display:inline-block; text-align:left; background:#343f56; border-radius:16px 5px 16px 16px; padding:12px 17px; margin:0; font-size:13px; }.assistant-copy p { margin:0 0 10px; font-size:13px; }.reply-note { display:inline-block; font-size:10px; color:#99a6bd; margin-top:5px; }.thinking-wrap { margin-left:48px; margin-bottom:20px; }.thinking-wrap details { font-size:12px; color:#ccbeda; }.thinking-wrap summary { cursor:pointer; color:#c8b5d8; font-size:11px; }.thinking-wrap p { font-size:12px; line-height:1.9; margin:9px 0 0; }.sample-chip { display:inline-block; margin-bottom:14px; padding:2px 8px; border-radius:7px; background:#353040; color:#c0accf; font-size:9px; }
+.composer-wrap { padding:12px 46px 18px; }.composer { max-width:730px; margin:auto; padding:14px 17px 12px; background:var(--dsw-alias-bg-layer-1); border:1px solid #414958; border-radius:20px; box-shadow:0 3px 9px #00000008; }.draft { color:#a5aec3; font-size:12px; min-height:33px; }.tools { display:flex; align-items:center; gap:8px; }.pill { font-size:10px; color:#a8b9d8; background:#303746; border-radius:9px; padding:3px 9px; }.send { margin-left:auto; display:grid; place-items:center; width:30px; height:30px; background:#8296bd; color:#272b35; border-radius:11px; }.footer-note { text-align:center; font-size:9px; color:#a4aec1; margin:8px 0 0; }
+@media(max-width:760px) { .app { grid-template-columns:1fr; }.aside { display:none; }.topbar { padding:14px 18px; height:62px; }.topbar small { display:none; }.thread { padding:22px 17px 10px; }.composer-wrap { padding:9px 13px 12px; }.thinking-wrap { margin-left:40px; } }
+</style></head><body><div class="app">
+<aside class="aside"><div class="brand"><span class="brand-mark"><svg width="27" height="24" viewBox="0 0 32 28" fill="none"><path d="M4 14C4 5 22 4 24 14l5-3-1 7c-4 9-23 10-24-4Z" fill="#9ab1dd"/><path d="M10 8 9 4m4 3 2-4" stroke="#9ab1dd" stroke-width="2" stroke-linecap="round"/><circle cx="11" cy="14" r="1.3" fill="#fff"/><path d="M8 19q5 4 10 0" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg></span>鲸鱼娘的小窝</div><button class="new-chat">＋ &nbsp; 开一段新故事</button><div class="side-label">今天的小事</div><div class="chat-item active"><i>♡</i> 给生活加一点可爱</div><div class="chat-item"><i>☁</i> 今天也在认真摸鱼</div><div class="chat-item"><i>✧</i> 把想法一点点实现</div><div class="side-label">昨天</div><div class="chat-item"><i>♧</i> 周末去海边走走</div><div class="aside-note">慢一点也没关系。<br>小鲸鱼会陪你一起想办法 ♡</div><div class="aside-foot"><img src="assets/user-bunny.svg" alt="你的小兔子头像"><span>你的小角落</span></div></aside>
+<main class="main"><div class="topbar"><b>给生活加一点可爱</b><em>鲸鱼娘在线</em><small>DeepSeek Harness · 主题预览</small></div><div class="thread"><div class="thread-inner"><div class="day-divider">今天 · 黑色也可以软乎乎 ☁</div>
+<div data-chat-flow-kind="user"><div class="user-copy"><span class="speaker">你</span><p>想要一个轻松可爱的聊天界面，不要太严肃。</p></div></div>
+<div data-chat-flow-kind="assistant-step" data-chat-group-part="response"><div class="assistant-copy"><span class="speaker">鲸鱼娘</span><p>收到！背景用安静的炭黑，点缀一点雾蓝，再把我们俩的头像摆上来。</p><p>就像坐在窗边聊天。今天的难题，分我一半就好 ♡</p><span class="reply-note">♡ &nbsp; ↻ &nbsp; ⋯</span></div></div>
+<div data-chat-flow-kind="user"><div class="user-copy"><span class="speaker">你</span><p>那你的小脾气和摸鱼时的碎碎念呢？</p></div></div>
+<div class="thinking-wrap"><span class="sample-chip">以下为思考框的演示文案</span><div data-variant="think" data-state="running" data-expanded="true"><details open><summary data-disclosure-header>正在思考 · 点击收起</summary><p>哼，谁说我在摸鱼了……我只是在给小脑袋换个舒服的姿势。</p><p>先把碎碎念装进一个小框框，认真回复还放在外面。这样你一眼就能找到重点，想看我嘀咕什么的时候，再点开就好。</p></details></div></div>
+</div></div><div class="composer-wrap"><div class="composer"><div class="draft">今天有什么想和小鲸鱼聊的？</div><div class="tools"><span class="pill">＋ 附件</span><span class="pill">✧ 深度思考</span><span class="send">↑</span></div></div><p class="footer-note">认真帮忙，偶尔调皮。一直陪你。</p></div></main></div>
+
+<script>
+// Minimal stand-ins for the DSH client plugin host: effect, events, and the
+// theme registry. The real host provides these services.
+(function () {
+	const themes = new Map();
+	const listeners = new Set();
+	const initial = {
+		id: "dark",
+		colorScheme: "dark",
+		tokens: {
+			"--dsw-alias-bg-base": "#07141f",
+			"--dsw-alias-bg-layer-1": "#0b1e2d",
+			"--dsw-alias-bg-layer-2": "#10283a",
+			"--dsw-alias-bg-overlay": "#0c2233",
+			"--dsw-alias-border-l1": "rgba(141, 226, 255, .12)",
+			"--dsw-alias-border-l2": "rgba(141, 226, 255, .22)",
+			"--dsw-alias-brand-primary": "#67e8f9",
+			"--dsw-alias-label-primary": "#e9f8ff",
+			"--dsw-alias-label-secondary": "#9fc4d6",
+			"--dsw-specific-sidebar-fill": "#071824",
+		},
+	};
+	let current = initial;
+	const style = document.documentElement.style;
+
+	function paint(theme) {
+		const names = [
+			"--dsw-alias-bg-base", "--dsw-alias-bg-layer-1", "--dsw-alias-bg-layer-2",
+			"--dsw-alias-bg-overlay", "--dsw-alias-border-l1", "--dsw-alias-border-l2",
+			"--dsw-alias-brand-primary", "--dsw-alias-label-primary", "--dsw-alias-label-secondary",
+			"--dsw-specific-sidebar-fill",
+		];
+		for (const name of names) style.removeProperty(name);
+		for (const [name, value] of Object.entries(theme.tokens || {})) style.setProperty(name, value);
+		document.documentElement.style.colorScheme = theme.colorScheme || "dark";
+	}
+	paint(current);
+
+	const ctx = {
+		effect(fn) {
+			const dispose = fn();
+			window.__previewDispose = dispose;
+			if (typeof dispose === "function") window.addEventListener("pagehide", dispose, { once: true });
+		},
+		on(name, callback) {
+			if (name !== "theme/change") return function () {};
+			listeners.add(callback);
+			return function () { listeners.delete(callback); };
+		},
+		theme: {
+			register(definition) {
+				themes.set(definition.id, definition);
+				return function () { themes.delete(definition.id); };
+			},
+			getTheme() {
+				return {
+					preference: current.id,
+					active: current,
+					themes: [initial, ...themes.values()],
+					revision: 0,
+				};
+			},
+			setTheme(id) {
+				if (id === "system") {
+					const dark = !window.matchMedia("(prefers-color-scheme: light)").matches;
+					current = dark ? initial : {
+						id: "light",
+						colorScheme: "light",
+						tokens: {
+							"--dsw-alias-bg-base": "#f2fbff",
+							"--dsw-alias-bg-layer-1": "#fff",
+							"--dsw-alias-bg-layer-2": "#e6f5fb",
+							"--dsw-alias-bg-overlay": "#fff",
+							"--dsw-alias-border-l1": "rgba(7, 89, 110, .12)",
+							"--dsw-alias-border-l2": "rgba(7, 89, 110, .22)",
+							"--dsw-alias-brand-primary": "#0e8fa8",
+							"--dsw-alias-label-primary": "#0a2b3a",
+							"--dsw-alias-label-secondary": "#4d7182",
+							"--dsw-specific-sidebar-fill": "#e4f4fa",
+						},
+					};
+				} else {
+					current = id === "light" ? {
+						id: "light", colorScheme: "light", tokens: {},
+					} : themes.get(id) || current;
+				}
+				paint(current);
+				for (const listener of listeners) listener();
+			},
+		},
+	};
+
+	window.__ModuleLoader__ = {
+		load(definition) {
+			const exports = definition.factory(function (name) {
+				throw new Error("preview: unexpected require(" + name + ")");
+			});
+			exports.apply(ctx);
+			window.__whaleMaid = exports;
+			window.__whaleCtx = ctx;
+		},
+	};
+
+	window.__previewOpen = function () {
+		const avatar = document.querySelector(".wm-ledger-trigger");
+		if (avatar) avatar.click();
+	};
+	window.__previewSetTide = function (tide) {
+		const button = document.querySelector('[data-tide="' + tide + '"]');
+		if (button) button.click();
+	};
+})();
+</script>
+<script>
+	const previewParams = new URLSearchParams(location.search);
+	if (previewParams.get("reset") === "1") {
+		try { localStorage.removeItem("dsh.whale-maid.v1"); } catch (error) {}
+	}
+	if (previewParams.get("snap") === "1") {
+		const snapStyle = document.createElement("style");
+		snapStyle.textContent = ".wm-callout { display: none !important; } #dsh-whale-maid-root *, #dsh-whale-maid-root *::before, #dsh-whale-maid-root *::after { animation: none !important; transition: none !important; }";
+		document.head.appendChild(snapStyle);
+	}
+</script>
+<script src="scripts/preview-data.js"></script>
+<script src="lib/client.js"></script>
+<script>
+	const params = new URLSearchParams(location.search);
+	if (params.get("open") === "1") setTimeout(() => window.__previewOpen(), 500);
+	if (params.get("tide")) setTimeout(() => window.__previewSetTide(params.get("tide")), 600);
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+{
+  "name": "dsh-whale-maid",
+  "version": "0.5.1",
+  "description": "鲸鱼娘的小窝 — 鼠标直接互动、清晰对话气泡、模型费用账本与独立外观设置",
+  "type": "module",
+  "main": "./lib/index.js",
+  "icon": "./assets/plugin-icon.png",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "theme",
+    "whale",
+    "mascot"
+  ],
+  "files": [
+    "lib",
+    "assets/whale-maid-original.png",
+    "assets/plugin-icon.png",
+    "assets/whale-maid.webp",
+    "assets/whale-maid-hd.webp",
+    "assets/ARTWORK.md",
+    "docs",
+    "scripts",
+    "preview.html",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "assets/user-bunny.svg",
+    "src",
+    "PROVENANCE.md"
+  ],
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "check": "node --check lib/client.js && node --check lib/index.js && node scripts/check-metadata.mjs",
+    "embed:art": "node scripts/embed-art.mjs",
+    "build:widget": "node scripts/build-widget.mjs"
+  }
+}
