@@ -60,3 +60,35 @@ test('private routes require host auth fence; handlers and registrations dispose
   assert.equal((await invoke()).status,403);denied=null;assert.equal((await invoke()).status,200);assert.equal((await invoke('POST')).status,405);
   disposers.forEach(fn=>fn());assert.equal(cleaned,3);
 });
+
+test('DSH 0.3 authenticated owner can load balance without the removed requestRejection API', async () => {
+  const routes=[];let calls=0;
+  const ctx={connection:{},webServer:{register:route=>{routes.push(route);}},effect:fn=>fn()};
+  serveLedger(ctx,{getBalance:async(received,force)=>{assert.equal(received,ctx);assert.equal(force,true);calls++;return{ok:true,totalBalance:12.34,currency:'CNY'};},usage:()=>({ok:true}),lastTurn:()=>({ok:true})});
+  const route=routes[0];assert.equal(route.auth,'required');
+  let status,body;
+  await route.handler({url:route.path+'?refresh=1',method:'GET'},{writeHead:s=>status=s,end:b=>body=b},{principal:{kind:'owner'}});
+  assert.equal(status,200);assert.equal(JSON.parse(body).totalBalance,12.34);assert.equal(calls,1);
+});
+
+test('DSH 0.3 routes reject missing or non-owner peers and disallowed methods before reading the ledger', async () => {
+  const routes=[];let calls=0;
+  serveLedger({connection:{},webServer:{register:route=>routes.push(route)},effect:fn=>fn()},{usage:()=>{calls++;return{ok:true};}});
+  const route=routes[1];
+  const invoke=async(peer,method='GET')=>{let status;await route.handler({url:route.path,method},{writeHead:s=>status=s,end:()=>{}},peer);return status;};
+  assert.equal(await invoke(undefined),403);
+  assert.equal(await invoke({principal:{kind:'guest'}}),403);
+  assert.equal(await invoke({principal:{kind:'owner'}},'POST'),405);
+  assert.equal(calls,0);
+  assert.equal(await invoke({principal:{kind:'owner'}}),200);assert.equal(calls,1);
+});
+
+test('legacy rejection and authorization exceptions remain closed even when a peer is present', async () => {
+  const routes=[];let calls=0;
+  const ctx={connection:{requestRejection:()=>401},webServer:{register:route=>routes.push(route)},effect:fn=>fn()};
+  serveLedger(ctx,{usage:()=>{calls++;return{ok:true};}});
+  const invoke=async()=>{let status;await routes[1].handler({url:routes[1].path,method:'GET'},{writeHead:s=>status=s,end:()=>{}},{principal:{kind:'owner'}});return status;};
+  assert.equal(await invoke(),401);
+  ctx.connection.requestRejection=()=>{throw Error('private auth failure');};assert.equal(await invoke(),403);
+  assert.equal(calls,0);
+});

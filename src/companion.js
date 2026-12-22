@@ -56,7 +56,7 @@ function mountCompanion({ root, state, save, setSay, showCallout, clampAnchor, p
   panel.insertBefore(ledger, panel.querySelector('.wm-foot'));
   const footer = panel.querySelector('.wm-foot'); footer.replaceChildren();
   const settingsButton = document.createElement('button'); settingsButton.className = 'wm-settings-open'; settingsButton.type = 'button'; settingsButton.textContent = '⚙ 外观设置';
-  const version = document.createElement('span'); version.textContent = 'v0.6.0'; footer.append(settingsButton, version);
+  const version = document.createElement('span'); version.textContent = 'v0.6.1'; footer.append(settingsButton, version);
   const ledgerTrigger = document.createElement('button'); ledgerTrigger.type = 'button'; ledgerTrigger.className = 'wm-ledger-trigger'; ledgerTrigger.setAttribute('aria-label','查看模型费用账本'); ledgerTrigger.setAttribute('aria-expanded','false'); ledgerTrigger.setAttribute('aria-controls','wm-panel');
   ledgerTrigger.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="15" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 3v18M12 8h5m-5 4h5m-5 4h3M3 7h3M3 12h3M3 17h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
   anchor.append(ledgerTrigger);

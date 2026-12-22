@@ -1,6 +1,6 @@
 {
   "name": "dsh-whale-maid",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "鲸鱼娘的小窝 — 鼠标直接互动、清晰对话气泡、模型费用账本与独立外观设置",
   "type": "module",
   "main": "./lib/index.js",
