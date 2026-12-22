@@ -1,6 +1,6 @@
 {
   "name": "dsh-whale-maid",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "description": "鲸鱼娘的小窝 — 鼠标直接互动、清晰对话气泡、模型费用账本与独立外观设置",
   "type": "module",
   "main": "./lib/index.js",
@@ -20,6 +20,7 @@
     "assets/plugin-icon.png",
     "assets/whale-maid.webp",
     "assets/whale-maid-hd.webp",
+    "assets/whale-idle-atlas.png",
     "assets/ARTWORK.md",
     "docs",
     "scripts",
@@ -47,7 +48,8 @@
     }
   },
   "scripts": {
-    "check": "node --check lib/client.js && node --check lib/index.js && node scripts/check-metadata.mjs",
+    "check": "node --check lib/client.js && node --check lib/index.js && node --check lib/ledger.js && node scripts/check-metadata.mjs",
+    "test:ledger": "node --test scripts/verify-ledger.mjs",
     "embed:art": "node scripts/embed-art.mjs",
     "build:widget": "node scripts/build-widget.mjs"
   }

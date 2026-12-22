@@ -13,7 +13,7 @@ if (new URLSearchParams(location.search).get('demo') === '1') {
   const transport = window.fetch.bind(window);
   window.fetch = async (input, init) => {
     const path = new URL(String(input), location.href).pathname.replace(/^\/[A-Za-z]:/, '');
-    if (!path.startsWith('/dsh-whale/')) return transport(input, init);
+    if (!path.startsWith('/whale-maid/')) return transport(input, init);
     demo.requests++;
     let data;
     if (demo.mode === 'offline' || (demo.mode === 'balance-error' && path.endsWith('balance.json'))) return new Response('{}', {status:503});
